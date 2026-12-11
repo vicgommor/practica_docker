@@ -1,0 +1,395 @@
+opencollection: 1.0.0
+info:
+  name: P05 - Backend Cine
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+items:
+  - info:
+      name: estado de la api
+      type: folder
+      seq: 1
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: estado de la api
+          type: http
+          seq: 1
+        http:
+          method: GET
+          url: http://localhost:8080/api/health
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: mensaje de bienvenida de la api
+          type: http
+          seq: 2
+        http:
+          method: GET
+          url: ''
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: mensaje de despedida de la api
+          type: http
+          seq: 3
+        http:
+          method: GET
+          url: http://localhost:8080/api/bye
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+  - info:
+      name: generos
+      type: folder
+      seq: 2
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: buscar un genero existente
+          type: http
+          seq: 2
+        http:
+          method: GET
+          url: http://localhost:8080/api/generos/1
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: buscar genero inexistente
+          type: http
+          seq: 3
+        http:
+          method: GET
+          url: http://localhost:8080/api/generos/9999999
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: listar generos
+          type: http
+          seq: 1
+        http:
+          method: GET
+          url: http://localhost:8080/api/generos
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: buscar genero por id incorrecto (id num negativo)
+          type: http
+          seq: 5
+        http:
+          method: GET
+          url: http://localhost:8080/api/generos/0
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: buscar genero por id incorrecto (sintacticamente)
+          type: http
+          seq: 4
+        http:
+          method: GET
+          url: http://localhost:8080/api/generos/abcd
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: crear genero
+          type: http
+          seq: 6
+        http:
+          method: POST
+          url: http://localhost:8080/api/generos
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: crear genero con nombre vacio
+          type: http
+          seq: 7
+        http:
+          method: POST
+          url: http://localhost:8080/api/generos
+          body:
+            type: json
+            data: |-
+              {
+                "nombre": ""
+              }
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: crear genero sin informacion
+          type: http
+          seq: 8
+        http:
+          method: POST
+          url: ''
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: actualizar un genero
+          type: http
+          seq: 9
+        http:
+          method: PUT
+          url: http://localhost:8080/api/generos/1
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: actualizar genero inexistente
+          type: http
+          seq: 10
+        http:
+          method: PUT
+          url: ''
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+  - info:
+      name: peliculas
+      type: folder
+      seq: 3
+    request:
+      auth: inherit
+    items:
+      - info:
+          name: buscar pelicula por id incorrecto (id num negativo)
+          type: http
+          seq: 5
+        http:
+          method: GET
+          url: http://localhost:8080/api/peliculas/0
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: buscar una pelicula existente
+          type: http
+          seq: 2
+        http:
+          method: GET
+          url: http://localhost:8080/api/peliculas/1
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: buscar pelicula inexistente
+          type: http
+          seq: 3
+        http:
+          method: GET
+          url: http://localhost:8080/api/peliculas/12987182374
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: buscar pelicula por id incorrecto (sintacticamente)
+          type: http
+          seq: 4
+        http:
+          method: GET
+          url: http://localhost:8080/api/peliculas/abc
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: listar peliculas
+          type: http
+          seq: 1
+        http:
+          method: GET
+          url: http://localhost:8080/api/peliculas
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: crear pelicula
+          type: http
+          seq: 6
+        http:
+          method: POST
+          url: ''
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: crear pelicula con titulo vacio
+          type: http
+          seq: 7
+        http:
+          method: POST
+          url: http://localhost:8080/api/peliculas
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: crear pelicula con genero inexistente
+          type: http
+          seq: 8
+        http:
+          method: POST
+          url: http://localhost:8080/api/peliculas
+          body:
+            type: json
+            data: |-
+              {
+                "titulo": "Inception",
+                "anio": 2010,
+                "duracion": 148,
+                "idGenero": 99999
+              }
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: introducir un tipo de dato incorrecto
+          type: http
+          seq: 9
+        http:
+          method: POST
+          url: http://localhost:8080/api/peliculas
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: actualizar pelicula
+          type: http
+          seq: 10
+        http:
+          method: PUT
+          url: http://localhost:8080/api/peliculas/1
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+      - info:
+          name: actualizar pelicula inexistente
+          type: http
+          seq: 11
+        http:
+          method: PUT
+          url: http://localhost:8080/api/peliculas/1
+          auth: inherit
+        settings:
+          encodeUrl: true
+          timeout: 0
+          followRedirects: true
+          maxRedirects: 5
+          forwardAuthorizationHeader: false
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-12-11T16:11:56.567Z'
+    exportedUsing: Bruno
