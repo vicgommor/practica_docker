@@ -7,9 +7,11 @@ import 'config/app_config.dart';
 
 import 'database/postgres/postgres_database.dart';
 
-import 'repositories/users_repository.dart';
+import 'repositories/generos_repository.dart';
+import 'repositories/peliculas_repository.dart';
 
-import 'services/users_service.dart';
+import 'services/generos_service.dart';
+import 'services/peliculas_service.dart';
 
 
 // ===================================
@@ -134,18 +136,27 @@ Future<HttpServer> startServer() async {
   await _runtime.connect();
 
   // Crear repositorios.
-  final usersRepository = UsersRepository(
+  final generosRepository = GenerosRepository(
+    _runtime.postgres,
+  );
+
+  final peliculasRepository = PeliculasRepository(
     _runtime.postgres,
   );
 
   // Crear servicios.
-  final usersService = UsersService(
-    usersRepository,
+  final generosService = GenerosService(
+    generosRepository,
+  );
+
+  final peliculasService = PeliculasService(
+    peliculasRepository,
   );
 
   // Construir el handler.
   final handler = createHandler(
-    usersService: usersService
+    generosService: generosService,
+    peliculasService: peliculasService,
   );
 
   // Iniciar servidor HTTP.

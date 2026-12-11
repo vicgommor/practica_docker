@@ -1,12 +1,10 @@
-
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:postgres/postgres.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
-import '../services/users_service.dart';
+import '../services/generos_service.dart';
 import '../utils/json_response.dart';
 
 
@@ -14,23 +12,23 @@ import '../utils/json_response.dart';
 // REGISTRO DE RUTAS
 // ===================================
 
-void registerUserRoutes(
+void registerGeneroRoutes(
   Router router,
-  UsersService service,
+  GenerosService service,
 ) {
 
   // ---------------------------------
-  // GET /api/users
-  // Obtener todos los usuarios.
+  // GET /api/generos
+  // Obtener todos los generos.
   // ---------------------------------
 
-  router.get('/api/users', (Request request) async {
+  router.get('/api/generos', (Request request) async {
     try {
-      final users = await service.getAllUsers();
+      final generos = await service.getAllGeneros();
 
       return jsonResponse({
-        'total': users.length,
-        'data': users.map((user) => user.toJson()).toList(),
+        'total': generos.length,
+        'data': generos.map((genero) => genero.toJson()).toList(),
       });
 
     } catch (error) {
@@ -40,17 +38,17 @@ void registerUserRoutes(
 
 
   // ---------------------------------
-  // GET /api/users/:id
-  // Obtener un usuario por ID.
+  // GET /api/generos/:id
+  // Obtener un genero por ID.
   // ---------------------------------
 
-  router.get('/api/users/<id>', (
+  router.get('/api/generos/<id>', (
     Request request,
     String id,
   ) async {
-    final userId = int.tryParse(id);
+    final generoId = int.tryParse(id);
 
-    if (userId == null) {
+    if (generoId == null) {
       return jsonResponse(
         {'error': 'El identificador no es válido.'},
         statusCode: 400,
@@ -58,17 +56,17 @@ void registerUserRoutes(
     }
 
     try {
-      final user = await service.getUserById(userId);
+      final genero = await service.getGeneroById(generoId);
 
-      if (user == null) {
+      if (genero == null) {
         return jsonResponse(
-          {'error': 'Usuario no encontrado.'},
+          {'error': 'Genero no encontrado.'},
           statusCode: 404,
         );
       }
 
       return jsonResponse({
-        'data': user.toJson(),
+        'data': genero.toJson(),
       });
 
     } on ArgumentError catch (error) {
@@ -84,11 +82,11 @@ void registerUserRoutes(
 
 
   // ---------------------------------
-  // POST /api/users
-  // Crear un usuario.
+  // POST /api/generos
+  // Crear un genero.
   // ---------------------------------
 
-  router.post('/api/users', (Request request) async {
+  router.post('/api/generos', (Request request) async {
     final parsed = await _readJsonBody(request);
 
     if (parsed.errorResponse != null) {
@@ -97,27 +95,25 @@ void registerUserRoutes(
 
     final body = parsed.data!;
 
-    final name = body['name'];
-    final email = body['email'];
+    final nombre = body['nombre'];
 
-    if (name is! String || email is! String) {
+    if (nombre is! String) {
       return jsonResponse(
-        {'error': 'Los campos name y email son obligatorios.'},
+        {'error': 'El campo nombre es obligatorio.'},
         statusCode: 400,
       );
     }
 
     try {
-      final user = await service.createUser(
-        name: name,
-        email: email,
+      final genero = await service.createGenero(
+        nombre: nombre,
       );
 
       return jsonResponse(
-        {'data': user.toJson()},
+        {'data': genero.toJson()},
         statusCode: 201,
         headers: {
-          'location': '/api/users/${user.id}',
+          'location': '/api/generos/${genero.idGenero}',
         },
       );
 
@@ -134,17 +130,17 @@ void registerUserRoutes(
 
 
   // ---------------------------------
-  // PUT /api/users/:id
-  // Actualizar un usuario.
+  // PUT /api/generos/:id
+  // Actualizar un genero.
   // ---------------------------------
 
-  router.put('/api/users/<id>', (
+  router.put('/api/generos/<id>', (
     Request request,
     String id,
   ) async {
-    final userId = int.tryParse(id);
+    final generoId = int.tryParse(id);
 
-    if (userId == null) {
+    if (generoId == null) {
       return jsonResponse(
         {'error': 'El identificador no es válido.'},
         statusCode: 400,
@@ -159,32 +155,30 @@ void registerUserRoutes(
 
     final body = parsed.data!;
 
-    final name = body['name'];
-    final email = body['email'];
+    final nombre = body['nombre'];
 
-    if (name is! String || email is! String) {
+    if (nombre is! String) {
       return jsonResponse(
-        {'error': 'Los campos name y email son obligatorios.'},
+        {'error': 'El campo nombre es obligatorio.'},
         statusCode: 400,
       );
     }
 
     try {
-      final user = await service.updateUser(
-        id: userId,
-        name: name,
-        email: email,
+      final genero = await service.updateGenero(
+        id: generoId,
+        nombre: nombre,
       );
 
-      if (user == null) {
+      if (genero == null) {
         return jsonResponse(
-          {'error': 'Usuario no encontrado.'},
+          {'error': 'Genero no encontrado.'},
           statusCode: 404,
         );
       }
 
       return jsonResponse({
-        'data': user.toJson(),
+        'data': genero.toJson(),
       });
 
     } on ArgumentError catch (error) {
@@ -265,17 +259,7 @@ Future<_JsonBodyResult> _readJsonBody(
 // ===================================
 
 Response _handleError(Object error) {
-  stderr.writeln('Error en UsersRepository/UsersService: $error');
-
-  // Correo electrónico duplicado.
-  if (error is ServerException && error.code == '23505') {
-    return jsonResponse(
-      {
-        'error': 'Ya existe un usuario con ese correo electrónico.',
-      },
-      statusCode: 409,
-    );
-  }
+  stderr.writeln('Error en GenerosRepository/GenerosService: $error');
 
   // Error interno.
   return jsonResponse(
