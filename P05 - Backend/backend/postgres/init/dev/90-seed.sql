@@ -1,4 +1,4 @@
--- Insertar usuarios de demostración.
+-- Insertar generos y peliculas de demostración.
 
 -- Insertar los generos.
 INSERT INTO public.generos (nombre)
